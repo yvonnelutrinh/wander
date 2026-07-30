@@ -5,11 +5,18 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 2rem;
+  padding: 1.5rem;
+  max-width: 56rem; // keep line lengths readable on large screens
+  margin: 0 auto;
+  @include tablet {
+    padding: 2rem;
+  }
 
   &__buttons {
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 1.5rem;
     padding-top: 1rem;
     @include tablet {

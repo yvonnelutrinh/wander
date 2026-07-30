@@ -18,7 +18,10 @@
     display: flex;
     width: 100vw;
     justify-content: center;
-    padding: 1.5rem 2rem 2rem 2rem;
+    padding: 1rem 1rem 1.5rem 1rem;
     align-items: end;
+    @include tablet {
+      padding: 1.5rem 2rem 2rem 2rem;
+    }
   }
 }

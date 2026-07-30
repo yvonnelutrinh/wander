@@ -7,13 +7,17 @@
   max-width: 100%;
   height: auto;
   min-height: 10rem;
+  min-width: 0; // allow cards to shrink inside the flex row
   display: flex;
   justify-content: center;
   align-items: center;
+  text-align: center;
+  overflow-wrap: anywhere; // keep long words inside the card
   border-radius: 1.25rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   font-family: $font-secondary;
   font-weight: 600;
+  font-size: 1.25rem;
   @include tablet {
     width: 20rem;
     font-size: 2.5rem;

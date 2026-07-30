@@ -10,7 +10,10 @@
   text-align: center;
   width: auto;
   height: auto;
-  padding: 2rem 3rem;
+  padding: 1.5rem;
+  @include tablet {
+    padding: 2rem 3rem;
+  }
 
   &__copy {
     font-family: $font-secondary;

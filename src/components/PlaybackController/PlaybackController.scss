@@ -7,6 +7,7 @@
   border: 1px solid var(--border-color);
   border-radius: 1rem;
   width: 100%;
+  max-width: 100%;
   flex-wrap: wrap;
   @include tablet {
     padding: 1rem 2rem;
@@ -41,8 +42,8 @@
   &__channel-id {
     font-weight: bold;
     color: var(--color);
-    flex-basis: 20%;
-    text-wrap-mode: nowrap;
+    flex: 0 0 auto;
+    white-space: nowrap;
   }
 
   &__button {
@@ -74,6 +75,7 @@
     flex-grow: 1;
     appearance: none;
     width: 100%;
+    min-width: 3rem; // keep the slider usable on narrow screens
     height: 8px;
     background: var(--color);
     outline: none;
