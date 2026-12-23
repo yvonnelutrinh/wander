@@ -1,7 +1,6 @@
 @use "./variables" as *;
 
-// Mixins only: this file is @use'd by every component, so it must not emit CSS.
-// Global element styles live in _typography.scss and App.scss.
+// mixins only: every component @uses this file, so it must not emit CSS
 
 // responsive breakpoints
 @mixin tablet {

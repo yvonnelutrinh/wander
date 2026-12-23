@@ -5,7 +5,6 @@ import "./Insight.scss";
 const PROXY_URL = import.meta.env.VITE_PROXY_URL;
 const CLIENT_TIMEOUT_MS = 30000;
 
-// Used if the proxy is unreachable or returns something unexpected.
 const FALLBACK_PROVERB =
   "A wandering mind finds unseen paths; the journey within reveals the way forward.";
 

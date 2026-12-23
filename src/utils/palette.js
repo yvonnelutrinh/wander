@@ -1,5 +1,3 @@
-// Shared access to the colour palette the user picks on the Colour step.
-
 const STORAGE_KEY = "palette";
 
 export const DEFAULT_PALETTE = [

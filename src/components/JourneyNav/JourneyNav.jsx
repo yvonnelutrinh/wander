@@ -17,7 +17,6 @@ const STOPS = [
 
 const FALLBACK_COLOR = "var(--color)";
 
-// Spread the user's palette across the stops, if they've made one.
 function getStopColors() {
   const palette = readPalette();
   return STOPS.map((_, i) =>

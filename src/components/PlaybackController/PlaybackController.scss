@@ -7,7 +7,7 @@
   border-radius: $radius-md;
   width: 100%;
   max-width: 100%;
-  // Stack channels with a gap (not margins) so the padding is even on all sides.
+  // gap instead of margins keeps the padding even on all sides
   display: flex;
   flex-direction: column;
   gap: 1rem;

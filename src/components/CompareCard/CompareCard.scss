@@ -1,10 +1,9 @@
 @use "../../styles/partials/mixins" as *;
 @use "../../styles/partials/variables" as *;
 
-// Fixed-size cards: sized from the viewport, never from the words or the
-// heading above, so they don't jump around between slides.
+// sized from the viewport, not the content, so cards don't resize between slides
 .compare-card {
-  flex: 1 1 0; // equal share of the row, ignoring content width
+  flex: 1 1 0;
   min-width: 0;
   max-width: 20rem;
   height: 10rem;
@@ -14,7 +13,7 @@
   align-items: center;
   text-align: center;
   overflow: hidden;
-  overflow-wrap: anywhere; // keep long words inside the card
+  overflow-wrap: anywhere;
   font-family: $font-secondary;
   font-weight: 600;
   font-size: 1.25rem;

@@ -19,8 +19,7 @@
   }
 }
 
-// Always takes up the same space, even after the buttons go away, so the
-// cards stay the same size.
+// reserves space even after the buttons go away, so cards keep their size
 .buttons {
   flex: 0 0 3.5rem;
   display: flex;

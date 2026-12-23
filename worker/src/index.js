@@ -106,7 +106,6 @@ async function tryModel(model, prompt, apiKey) {
   }
 }
 
-// Ask the API which text-generation models this key can use right now.
 async function discoverModels(apiKey, exclude) {
   try {
     const res = await fetchWithTimeout(`${GEMINI_BASE}/models?pageSize=200`, {

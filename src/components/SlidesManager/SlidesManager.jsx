@@ -212,7 +212,6 @@ export const sourceConfig = {
   },
 };
 
-// look up a section's config, warning if it doesn't exist
 function getSection(section) {
   const sectionConfig = sourceConfig[section];
   if (!sectionConfig) {
