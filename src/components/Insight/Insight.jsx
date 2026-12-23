@@ -54,7 +54,18 @@ export default function Insight() {
         <form className="insight__form" onSubmit={handleSubmit}>
           <input type="text" maxLength={500} disabled={loading} />
           <button type="submit" className="insight__button" disabled={loading}>
-            {loading ? "Thinking…" : "Submit"}
+            {loading ? (
+              <span aria-live="polite">
+                Thinking
+                <span className="insight__dots" aria-hidden="true">
+                  <span>.</span>
+                  <span>.</span>
+                  <span>.</span>
+                </span>
+              </span>
+            ) : (
+              "Submit"
+            )}
           </button>
         </form>
       </main>
