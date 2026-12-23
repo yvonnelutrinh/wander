@@ -1,50 +1,60 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Insight.scss";
-import { GoogleGenerativeAI } from "@google/generative-ai";
 
-const API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
-const genAI = new GoogleGenerativeAI(API_KEY);
-const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+const PROXY_URL = import.meta.env.VITE_PROXY_URL;
+const CLIENT_TIMEOUT_MS = 30000;
+
+// Used if the proxy is unreachable or returns something unexpected.
+const FALLBACK_PROVERB =
+  "A wandering mind finds unseen paths; the journey within reveals the way forward.";
+
+async function fetchProverb(insight) {
+  if (!PROXY_URL) {
+    console.error("VITE_PROXY_URL is not set");
+    return FALLBACK_PROVERB;
+  }
+  try {
+    const res = await fetch(PROXY_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ insight }),
+      signal: AbortSignal.timeout(CLIENT_TIMEOUT_MS),
+    });
+    const data = await res.json().catch(() => null);
+    if (data?.fallback) console.warn(`Proverb fallback used: ${data.reason}`);
+    if (typeof data?.proverb === "string" && data.proverb.trim()) {
+      return data.proverb.trim();
+    }
+    console.error(`Unexpected proxy response (HTTP ${res.status})`, data);
+  } catch (err) {
+    console.error(`Error generating proverb: ${err.message}`);
+  }
+  return FALLBACK_PROVERB;
+}
 
 export default function Insight() {
-  const [insight, setInsight] = useState("");
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    const getResponse = async () => {
-      if (insight !== "") {
-        const response = await analyzeInsight(insight);
-        localStorage.setItem("insight", response);
-        navigate(`/end`);
-      }
-    };
-    getResponse();
-  }, [insight]);
-
-  const analyzeInsight = async (insight) => {
-    try {
-      const prompt = `You are a wise wizard, capable of distilling any input, no matter how nonsensical, into a two-sentence proverb. The first sentence should directly address the provided insight, and the second should offer a related, yet distinct, consideration for the inquirer. Your output must *exclusively* be a proverb, and nothing else. Respond to the following input with a proverb: ${insight}`;
-      const response = await model.generateContent(prompt);
-      const analysis = response.response.text();
-      return analysis;
-    } catch (err) {
-      console.error(`Error generating proverb: ${err.message}`);
-    }
-  };
-
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    setInsight(event.target[0].value);
+    const insight = event.target[0].value.trim();
+    if (!insight || loading) return;
+
+    setLoading(true);
+    const proverb = await fetchProverb(insight);
+    localStorage.setItem("insight", proverb);
+    navigate(`/end`);
   };
 
   return (
     <>
       <main className="insight">
         <form className="insight__form" onSubmit={handleSubmit}>
-          <input type="text" />
-          <button type="submit" className="insight__button">
-            Submit
+          <input type="text" maxLength={500} disabled={loading} />
+          <button type="submit" className="insight__button" disabled={loading}>
+            {loading ? "Thinking…" : "Submit"}
           </button>
         </form>
       </main>

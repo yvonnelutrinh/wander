@@ -35,14 +35,13 @@ jobs:
         with:
           node-version: 20
           cache: 'npm'
-        env:
-          VITE_GEMINI_API_KEY: ${{ secrets.VITE_GEMINI_API_KEY }}
       - name: Install dependencies
         run: npm ci
       - name: Build
         env:
-          VITE_GEMINI_API_KEY: ${{ secrets.VITE_GEMINI_API_KEY }}
-        run: VITE_GEMINI_API_KEY=$VITE_GEMINI_API_KEY npm run build
+          # Public Worker URL (not a secret). Set under repo Settings → Secrets and variables → Actions → Variables.
+          VITE_PROXY_URL: ${{ vars.VITE_PROXY_URL }}
+        run: npm run build
       - name: Setup Pages
         uses: actions/configure-pages@v4
       - name: Upload artifact
