@@ -1,4 +1,4 @@
-import { Howl } from "howler";
+import { Howl, Howler } from "howler";
 import { soundEffects, music } from "../../data/sfxData";
 import { useState, useEffect } from "react";
 
@@ -15,14 +15,6 @@ export default function SoundEffects({ currentRoute, volume, mute }) {
   // group volume control methods
   const setGroupVolume = (groupName, volume) => {
     Howler.volume(volume, groupName);
-  };
-
-  const muteGroup = (groupName) => {
-    Howler.mute(true, groupName);
-  };
-
-  const unmuteGroup = (groupName) => {
-    Howler.mute(false, groupName);
   };
 
   useEffect(() => {

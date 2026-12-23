@@ -2,7 +2,7 @@ import { useContext } from "react";
 import BreatheAnimation from "../../components/BreatheAnimation/BreatheAnimation";
 import Slide from "../../components/Slide/Slide";
 import "./BreathePage.scss";
-import { IndexContext } from "../../data/IndexProvider";
+import { IndexContext } from "../../data/IndexContext";
 
 export default function BreathePage() {
   const indexStore = useContext(IndexContext);

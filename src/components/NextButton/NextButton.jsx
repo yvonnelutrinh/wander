@@ -2,7 +2,7 @@ import { observer } from "mobx-react-lite";
 import { Link, useLocation } from "react-router-dom";
 import "./NextButton.scss";
 import { useContext } from "react";
-import { IndexContext } from "../../data/IndexProvider";
+import { IndexContext } from "../../data/IndexContext";
 
 function NextButton() {
   let location = useLocation();

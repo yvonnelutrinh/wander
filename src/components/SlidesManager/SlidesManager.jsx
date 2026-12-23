@@ -212,44 +212,31 @@ export const sourceConfig = {
   },
 };
 
-// helper function to get text for a specific section
-export function getTextSource(section, index) {
-  const config = sourceConfig;
-  if (!config) {
-    console.warn(`Source type "${type}" not found.`);
-    return null;
-  }
-  const sectionConfig = config[section];
+// look up a section's config, warning if it doesn't exist
+function getSection(section) {
+  const sectionConfig = sourceConfig[section];
   if (!sectionConfig) {
     console.warn(`Section "${section}" not found in sourceConfig.`);
     return null;
   }
+  return sectionConfig;
+}
 
-  const spriteConfig = sectionConfig.sprites[index];
-  if (!spriteConfig) {
-    return null;
+// helper function to get text for a specific section
+export function getTextSource(section, index) {
+  const spriteConfig = getSection(section)?.sprites[index];
+  if (!spriteConfig) return null;
+
+  if (!spriteConfig.text) {
+    console.warn(`No text for index ${index} in section "${section}".`);
   }
-
-  const textConfig = spriteConfig.text;
-  if (!textConfig) {
-    console.warn(`Text "${text}" not found in section "${section}".`);
-  }
-
-  return textConfig;
+  return spriteConfig.text;
 }
 
 // helper function to get audio for a specific section
 export function getAudioSource(section, index) {
-  const config = sourceConfig;
-  if (!config) {
-    console.warn(`Source type "${type}" not found.`);
-    return null;
-  }
-  const sectionConfig = config[section];
-  if (!sectionConfig) {
-    console.warn(`Section "${section}" not found in sourceConfig.`);
-    return null;
-  }
+  const sectionConfig = getSection(section);
+  if (!sectionConfig) return null;
 
   const spriteConfig = sectionConfig.sprites[index];
   if (!spriteConfig) {
@@ -257,30 +244,12 @@ export function getAudioSource(section, index) {
     return null;
   }
 
-  // check if a custom source is provided and prioritize
-  const customSource = spriteConfig.source;
-
-  if (customSource) {
-    return customSource;
-  }
-
-  // fallback to default source
-  return sectionConfig.source;
+  // a sprite-specific source takes priority over the section default
+  return spriteConfig.source || sectionConfig.source;
 }
 
 // helper function to find the number of sprites in current section
 export function getNumberOfSprites(section) {
-  const config = sourceConfig;
-  if (!config) {
-    console.warn(`Source type "${type}" not found.`);
-    return null;
-  }
-  const sectionConfig = config[section];
-  if (!sectionConfig) {
-    console.warn(`Section "${section}" not found in sourceConfig.`);
-    return null;
-  }
-
-  const numberOfSprites = Object.keys(sectionConfig.sprites).length;
-  return numberOfSprites;
+  const sectionConfig = getSection(section);
+  return sectionConfig ? Object.keys(sectionConfig.sprites).length : null;
 }

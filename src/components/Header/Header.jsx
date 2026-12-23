@@ -3,7 +3,7 @@ import ToggleTheme from "../ToggleTheme/ToggleTheme";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import { useContext, useEffect, useState } from "react";
-import { IndexContext } from "../../data/IndexProvider";
+import { IndexContext } from "../../data/IndexContext";
 
 export default function Header() {
   const [visible, setVisible] = useState(true);

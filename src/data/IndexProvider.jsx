@@ -1,7 +1,5 @@
-import React, { createContext } from "react";
+import { IndexContext } from "./IndexContext";
 import { indexStore } from "./IndexStore";
-
-export const IndexContext = createContext(indexStore);
 
 export const IndexProvider = ({ children }) => {
   return (

@@ -3,7 +3,7 @@ import Insight from "../../components/Insight/Insight";
 import Slide from "../../components/Slide/Slide";
 import Words from "../../components/Words/Words";
 import SoundEffects from "../../components/SoundEffects/SoundEffects";
-import { IndexContext } from "../../data/IndexProvider";
+import { IndexContext } from "../../data/IndexContext";
 
 export default function ComparisonPage() {
   const indexStore = useContext(IndexContext);

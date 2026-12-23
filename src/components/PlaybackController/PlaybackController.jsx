@@ -1,7 +1,7 @@
 import { observer } from "mobx-react-lite";
 import { useContext, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { IndexContext } from "../../data/IndexProvider";
+import { IndexContext } from "../../data/IndexContext";
 import { getTextSource } from "../SlidesManager/SlidesManager";
 import SoundBath from "../SoundBath/SoundBath";
 import SoundEffects from "../SoundEffects/SoundEffects";

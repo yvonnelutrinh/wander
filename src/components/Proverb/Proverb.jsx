@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import "./Proverb.scss";
 
-export default function () {
+export default function Proverb() {
   const insight = localStorage.getItem('insight')
 
   return (
