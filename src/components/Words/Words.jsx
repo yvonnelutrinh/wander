@@ -16,14 +16,14 @@ export default function Words({ wordsFinalized }) {
   }
 
   useEffect(() => {
-    fetchWords(); // fetch immediately on load
+    fetchWords();
 
     if (isFetching) {
-      const interval = setInterval(fetchWords, 100); // fetch every 100ms
+      const interval = setInterval(fetchWords, 100);
       const timeout = setTimeout(() => {
         clearInterval(interval);
         setIsFetching(false);
-        setIsStopped(true); // mark that fetching has stopped
+        setIsStopped(true);
       }, 3000);
 
       return () => {

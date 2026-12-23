@@ -175,7 +175,7 @@ export default function SoundBath({ volume, mute }) {
         wet: 0.5,
       });
 
-      await reverb.generate(); // wait for reverb to generate
+      await reverb.generate();
 
       // slow pulsing effect with less depth to reduce choppiness
       tremolo = new Tone.Tremolo(0.05, 0.1); // slower rate, less depth

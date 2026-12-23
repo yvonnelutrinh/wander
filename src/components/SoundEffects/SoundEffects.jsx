@@ -12,7 +12,6 @@ export default function SoundEffects({ currentRoute, volume, mute }) {
   const [currentSound, setCurrentSound] = useState(null);
   const [hasInteracted, setHasInteracted] = useState(false); // Track user interaction
 
-  // group volume control methods
   const setGroupVolume = (groupName, volume) => {
     Howler.volume(volume, groupName);
   };
@@ -109,19 +108,17 @@ export default function SoundEffects({ currentRoute, volume, mute }) {
   const handleUserInteraction = () => {
     if (!hasInteracted) {
       setHasInteracted(true);
-      localStorage.setItem("hasInteracted", "true"); // store the interaction flag
+      localStorage.setItem("hasInteracted", "true");
     }
   };
 
   useEffect(() => {
-    // add event listeners for user interactions
     const handleInteraction = () => handleUserInteraction();
 
     // listen for any user interaction
     document.addEventListener("click", handleInteraction);
     document.addEventListener("keydown", handleInteraction);
 
-    // cleanup event listeners when component unmounts
     return () => {
       document.removeEventListener("click", handleInteraction);
       document.removeEventListener("keydown", handleInteraction);

@@ -15,16 +15,15 @@ function PlaybackController() {
   const indexStore = useContext(IndexContext);
 
   // volume state for each channel
-  const [voiceoverVolume, setVoiceoverVolume] = useState(0.5); // volume for voiceover
-  const [soundEffectsVolume, setSoundEffectsVolume] = useState(0.5); // volume for sound effects
-  const [soundBathVolume, setSoundBathVolume] = useState(0.3); // volume for sound bath
+  const [voiceoverVolume, setVoiceoverVolume] = useState(0.5);
+  const [soundEffectsVolume, setSoundEffectsVolume] = useState(0.5);
+  const [soundBathVolume, setSoundBathVolume] = useState(0.3);
 
   // mute state for each channel
   const [isVoiceoverMuted, setVoiceoverMuted] = useState(false);
   const [isSoundEffectsMuted, setSoundEffectsMuted] = useState(false);
   const [isSoundBathMuted, setSoundBathMuted] = useState(false);
 
-  // handle volume change for each channel
   const handleVoiceoverVolumeChange = (event) => {
     setVoiceoverVolume(parseFloat(event.target.value));
   };
@@ -35,7 +34,6 @@ function PlaybackController() {
     setSoundBathVolume(parseFloat(event.target.value));
   };
 
-  // handle mute toggle for each channel
   const handleVoiceoverMuteToggle = () => {
     setVoiceoverMuted(!isVoiceoverMuted);
   };
@@ -63,7 +61,7 @@ function PlaybackController() {
   };
 
   const onVoiceOverEnd = () => {
-    handleNext(); // move to the next index automatically
+    handleNext();
     updateCurrentText();
   };
 
@@ -106,7 +104,7 @@ function PlaybackController() {
           />
         );
       default:
-        return null; // no other channels
+        return null;
     }
   };
 

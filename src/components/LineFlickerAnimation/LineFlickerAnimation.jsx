@@ -8,7 +8,6 @@ export default function LineFlickerAnimation() {
   const numLines = 30;
   const [colorPalette] = useState(getPalette);
 
-  // create lines when component mounts
   useEffect(() => {
     const generatedLines = Array.from({ length: numLines }, (_, i) => ({
       id: i,
@@ -27,10 +26,9 @@ export default function LineFlickerAnimation() {
     );
     const startColor = colorPalette[paletteIndex];
     const endColor = colorPalette[nextPaletteIndex];
-    return `linear-gradient(90deg, ${startColor}, ${endColor})`; // smooth gradient between two colors
+    return `linear-gradient(90deg, ${startColor}, ${endColor})`;
   };
 
-  // create path
   const generatePath = () => {
     const path = [];
     let x = 0,
@@ -38,8 +36,9 @@ export default function LineFlickerAnimation() {
 
     for (let i = 0; i < 10; i++) {
       const direction = Math.random() > 0.5 ? "horizontal" : "vertical";
-      const offsetX = Math.sin(i * 0.5) * 30; // for future horizontal movement
-      const offsetY = Math.cos(i * 0.5) * 30; // wobbly vertical movement
+      // wobble the path as it moves
+      const offsetX = Math.sin(i * 0.5) * 30;
+      const offsetY = Math.cos(i * 0.5) * 30;
 
       if (direction === "horizontal") {
         x += Math.random() * 100 + offsetX;
@@ -79,11 +78,11 @@ export default function LineFlickerAnimation() {
               top: `${(index / numLines) * 100}vh`, // space out lines vertically
               left: "0",
               right: "0",
-              background: getInterpolatedColor(index, line.offset), // color interpolation
+              background: getInterpolatedColor(index, line.offset),
             }}
           >
             <motion.path
-              d={pathData} // svg path data
+              d={pathData}
               fill="transparent"
               stroke="white"
               strokeWidth={2 + Math.sin(index * 0.5) * 5}

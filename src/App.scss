@@ -22,7 +22,6 @@
 }
 
 [data-theme="light"] {
-  // light mode styles
   --background-color: #{$light-bg};
   --color: #{$light-text};
   --secondary-bg: #{$light-secondary-bg};
@@ -47,7 +46,7 @@ body {
   @include card;
 }
 
-// default button style (previously duplicated in two animation stylesheets)
+// default button style
 button {
   @include pill-button;
   z-index: 10; // keep buttons above background animations

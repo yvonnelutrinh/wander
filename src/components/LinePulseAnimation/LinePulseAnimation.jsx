@@ -8,7 +8,6 @@ export default function LinePulseAnimation() {
   const numLines = 30;
   const [colorPalette] = useState(getPalette);
 
-  // create the lines when component mounts
   useEffect(() => {
     const generatedLines = Array.from({ length: numLines }, (_, i) => ({
       id: i,
@@ -27,7 +26,7 @@ export default function LinePulseAnimation() {
     );
     const startColor = colorPalette[paletteIndex];
     const endColor = colorPalette[nextPaletteIndex];
-    return `linear-gradient(90deg, ${startColor}, ${endColor})`; // smooth gradient between two colors
+    return `linear-gradient(90deg, ${startColor}, ${endColor})`;
   };
 
   return (
@@ -42,23 +41,23 @@ export default function LinePulseAnimation() {
               left: 0,
               right: 0,
               top: `${(index / numLines) * 100}vh`, // space out the lines vertically
-              background: getInterpolatedColor(index, line.offset), // color interpolation
+              background: getInterpolatedColor(index, line.offset),
             }}
             initial={{
               opacity: 0,
               y: 0,
-            }} // animation when entering
+            }}
             animate={{
               opacity: 1,
               y: [
-                Math.sin((index + line.offset) * 0.05) * 10, // smooth up and down wave
-                Math.sin((index + line.offset) * 0.05 + Math.PI) * 10, // wave motion
+                Math.sin((index + line.offset) * 0.05) * 10,
+                Math.sin((index + line.offset) * 0.05 + Math.PI) * 10,
               ],
             }}
             exit={{
               opacity: 0,
               y: 0,
-            }} // animation when exiting
+            }}
             transition={{
               duration: 2,
               repeat: Infinity,
