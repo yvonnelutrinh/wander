@@ -1,5 +1,6 @@
 import "./Header.scss";
 import ToggleTheme from "../ToggleTheme/ToggleTheme";
+import JourneyNav from "../JourneyNav/JourneyNav";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import { useContext, useEffect, useState } from "react";
@@ -41,7 +42,10 @@ export default function Header() {
         >
           <h1>wander</h1>
         </Link>
-        <ToggleTheme />
+        <div className="header__actions">
+          <JourneyNav />
+          <ToggleTheme />
+        </div>
       </motion.header>{" "}
     </motion.div>
   );
