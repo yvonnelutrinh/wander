@@ -15,9 +15,7 @@ export default function ComparisonPage() {
   }
 
   const [showWords, setShowWords] = useState(false);
-  const [showWordButtons, setShowWordButtons] = useState(true);
   const [showInsight, setShowInsight] = useState(false);
-  const [showRegenerate, setShowRegenerate] = useState(false);
   const [wordsFinalized, setWordsFinalized] = useState(false);
 
   return (
@@ -29,13 +27,7 @@ export default function ComparisonPage() {
         wordsFinalized={wordsFinalized}
       />
       {showInsight && <Insight />}
-      {showWords && (
-        <Words
-          showWordButtons={showWordButtons}
-          showRegenerate={showRegenerate}
-          wordsFinalized={wordsFinalized}
-        />
-      )}
+      {showWords && <Words wordsFinalized={wordsFinalized} />}
       <SoundEffects />
     </>
   );

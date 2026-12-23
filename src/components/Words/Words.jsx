@@ -5,7 +5,7 @@ import LineFlickerAnimation from "../LineFlickerAnimation/LineFlickerAnimation";
 import LinePulseAnimation from "../LinePulseAnimation/LinePulseAnimation";
 import "./Words.scss";
 
-export default function Words({ showWordButtons, wordsFinalized }) {
+export default function Words({ wordsFinalized }) {
   const [words, setWords] = useState([]);
   const [isFetching, setIsFetching] = useState(true); // start fetching immediately
   const [isStopped, setIsStopped] = useState(false);
@@ -42,29 +42,25 @@ export default function Words({ showWordButtons, wordsFinalized }) {
     <>
       {!wordsFinalized && words.length !== 0 && <LineFlickerAnimation />}
       {wordsFinalized && <LinePulseAnimation />}
-      {showWordButtons && (
-        <div className="words">
-          <CompareCard word={words[0]} />
-          {!wordsFinalized && (
-            <div className="buttons">
-              {isFetching && <button onClick={stopFetching}>■</button>}
-              {!isFetching && isStopped && (
-                <>
-                  <button
-                    onClick={() => {
-                      setIsFetching(true);
-                      setIsStopped(false);
-                    }}
-                  >
-                    ♻
-                  </button>
-                </>
-              )}
-            </div>
+      <div className="words">
+        <CompareCard word={words[0]} />
+        <div className="buttons">
+          {!wordsFinalized && isFetching && (
+            <button onClick={stopFetching}>■</button>
           )}
-          <CompareCard word={words[1]} />
+          {!wordsFinalized && !isFetching && isStopped && (
+            <button
+              onClick={() => {
+                setIsFetching(true);
+                setIsStopped(false);
+              }}
+            >
+              ♻
+            </button>
+          )}
         </div>
-      )}
+        <CompareCard word={words[1]} />
+      </div>
     </>
   );
 }

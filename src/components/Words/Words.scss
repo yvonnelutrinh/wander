@@ -6,7 +6,9 @@
   justify-content: center;
   align-items: center;
   gap: 1rem;
-  max-width: 100vw;
+  // Explicit width so the row doesn't shrink-wrap to the heading above.
+  width: 100vw;
+  max-width: 56rem;
   padding: 0 1rem; // spacing as padding so the row never exceeds the viewport
   margin: 0 0 7rem 0;
 
@@ -17,9 +19,11 @@
   }
 }
 
+// Always takes up the same space, even after the buttons go away, so the
+// cards stay the same size.
 .buttons {
+  flex: 0 0 3.5rem;
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 3rem;
 }

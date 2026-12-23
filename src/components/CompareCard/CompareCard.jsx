@@ -2,10 +2,5 @@ import { motion } from "motion/react";
 import "./CompareCard.scss";
 
 export default function CompareCard({ word }) {
-
-  return (
-      <motion.div className="card">
-        {word}
-      </motion.div>
-  );
+  return <motion.div className="card compare-card">{word}</motion.div>;
 }
