@@ -6,6 +6,9 @@
   bottom: 0;
   left: 0;
   width: 100%;
+  // Pin the controls to the bottom of this (hoverable) area at any height.
+  display: flex;
+  align-items: flex-end;
   height: 32%;
   @include tablet {
     height: 15%;
@@ -16,12 +19,9 @@
 
   &__content {
     display: flex;
-    width: 100vw;
+    width: 100%;
     justify-content: center;
-    padding: 1rem 1rem 1.5rem 1rem;
     align-items: end;
-    @include tablet {
-      padding: 1.5rem 2rem 2rem 2rem;
-    }
+    padding: 0 var(--edge) max(var(--edge), env(safe-area-inset-bottom));
   }
 }
