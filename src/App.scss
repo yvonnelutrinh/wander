@@ -12,6 +12,13 @@
   --border-color: #{$dark-border};
   // transition between light/dark mode
   --transition-speed: 2s;
+  // page edge spacing, shared by header, footer and overlays
+  --edge: #{$edge-mobile};
+  --edge-top: #{$edge-top-mobile};
+  @include tablet {
+    --edge: #{$edge-tablet};
+    --edge-top: #{$edge-top-tablet};
+  }
 }
 
 [data-theme="light"] {
@@ -35,17 +42,13 @@ body {
   overflow: hidden;
 }
 
-// element styling for cards/containers
-.card,
-.container {
-  background-color: var(--secondary-bg);
-  border: 1px solid var(--border-color);
-  transition: background-color var(--transition-speed),
-    border-color var(--transition-speed);
+// shared card surface (compare cards, proverb)
+.card {
+  @include card;
 }
 
-.button {
-  @include main-button;
-  color: inherit;
-  align-self: center;
+// default button style (previously duplicated in two animation stylesheets)
+button {
+  @include pill-button;
+  z-index: 10; // keep buttons above background animations
 }

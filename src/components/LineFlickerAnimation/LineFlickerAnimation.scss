@@ -17,10 +17,3 @@
     background-color: var(--color); // white lines
   }
 }
-
-button {
-  @include main-button;
-  width: auto;
-  padding: 1rem;
-  border-radius: 1.5rem;
-}

@@ -14,3 +14,23 @@ $light-bg: #f5f0e8;
 $light-text: $dark-bg;
 $light-secondary-bg: #eae3d7;
 $light-border: #d1c7b7;
+
+// radii
+$radius-sm: 0.5rem; // inset panels
+$radius-md: 1rem; // panels, list rows
+$radius-lg: 1.25rem; // cards
+$radius-pill: 1.5rem; // text buttons
+$radius-round: 50%; // icon buttons, dots
+
+// shadows
+$shadow-card: 0 4px 12px rgba(0, 0, 0, 0.3);
+$shadow-soft: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+// page edge spacing (exposed as --edge / --edge-top in App.scss)
+$edge-mobile: 1.25rem;
+$edge-tablet: 2rem;
+$edge-top-mobile: 1rem;
+$edge-top-tablet: 1.5rem;
+
+// motion
+$transition-ui: 0.4s ease; // hover/focus micro-interactions

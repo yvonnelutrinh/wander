@@ -2,10 +2,6 @@
 @use "../../styles/partials/mixins" as *;
 
 .proverb {
-  background-color: var(--secondary-bg);
-  border: 1px solid var(--border-color);
-  transition: background-color var(--transition-speed),
-    border-color var(--transition-speed);
   margin: 2rem auto 0 auto;
   text-align: center;
   width: auto;

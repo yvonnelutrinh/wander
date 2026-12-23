@@ -1,3 +1,6 @@
+@use "./variables" as *;
+@use "./mixins" as *;
+
 // local fonts
 @font-face {
   font-family: "Outfit";
@@ -28,3 +31,31 @@
 
 // google fonts as fallback
 @import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Outfit:wght@100..900&display=swap");
+
+// text styles (emitted once, via App.scss)
+h1 {
+  @include typography($font-primary, 600, 2rem, 3rem, 1.2, 1.3);
+}
+
+h2 {
+  @include typography($font-secondary, 600, 1.875rem, 2.375rem, 1.4, 1.5);
+}
+
+h3 {
+  @include typography($font-secondary, 500, 1.625rem, 2.125rem, 1.4, 1.5);
+}
+
+p,
+body {
+  @include typography($font-primary, 400, 1.0625rem, 1.125rem, 1.7, 1.8);
+}
+
+small,
+caption {
+  @include text-small;
+}
+
+button,
+.ui-label {
+  @include typography($font-primary, 600, 0.9375rem, 1rem, 1.3, 1.4);
+}

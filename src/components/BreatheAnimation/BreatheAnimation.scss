@@ -23,19 +23,3 @@
     transition: opacity 0.3s ease;
   }
 }
-
-button {
-  @include main-button;
-  width: auto;
-  padding: 1rem;
-  border-radius: 1.5rem;
-  z-index: 10; // keep buttons on top of the animation
-}
-
-.start-button {
-  @include main-button;
-  color: inherit;
-  width: auto;
-  padding: 0 32px;
-  border-radius: 0.9375rem;
-}

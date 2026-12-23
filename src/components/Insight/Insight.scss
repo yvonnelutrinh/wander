@@ -53,7 +53,7 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@include reduced-motion {
   .insight__dots span {
     animation: none;
     opacity: 1;

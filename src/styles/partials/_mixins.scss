@@ -1,6 +1,9 @@
 @use "./variables" as *;
 
-// mixins for responsive breakpoints
+// Mixins only: this file is @use'd by every component, so it must not emit CSS.
+// Global element styles live in _typography.scss and App.scss.
+
+// responsive breakpoints
 @mixin tablet {
   @media (min-width: $breakpoint-tablet) {
     @content;
@@ -12,7 +15,14 @@
     @content;
   }
 }
-// typography mixin
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+// typography
 @mixin typography(
   $family,
   $weight,
@@ -26,46 +36,39 @@
   font-size: $size-mobile;
   line-height: $line-height-mobile;
 
-  @media (min-width: 768px) {
-    // tablet + desktop
+  @include tablet {
     font-size: $size-desktop;
     line-height: $line-height-desktop;
   }
 }
-// define text styles
-h1 {
-  @include typography($font-primary, 600, 2rem, 3rem, 1.2, 1.3);
-}
 
-h2 {
-  @include typography($font-secondary, 600, 1.875rem, 2.375rem, 1.4, 1.5);
-}
-
-h3 {
-  @include typography($font-secondary, 500, 1.625rem, 2.125rem, 1.4, 1.5);
-}
-
-p,
-body {
-  @include typography($font-primary, 400, 1.0625rem, 1.125rem, 1.7, 1.8);
-}
-
-small,
-caption {
+@mixin text-small {
   @include typography($font-primary, 400, 0.875rem, 0.9375rem, 1.5, 1.6);
 }
 
-button,
-.ui-label {
-  @include typography($font-primary, 600, 0.9375rem, 1rem, 1.3, 1.4);
+// surfaces
+@mixin surface {
+  background-color: var(--secondary-bg);
+  border: 1px solid var(--border-color);
+  transition: background-color var(--transition-speed),
+    border-color var(--transition-speed);
 }
 
+@mixin card {
+  @include surface;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
+}
+
+// buttons
+// Round icon button (theme toggle, journey nav, close).
 @mixin main-button {
   background: var(--secondary-bg);
   border: 0.0625rem solid var(--border-color);
-  border-radius: 50%;
+  border-radius: $radius-round;
   width: 2.5rem;
   height: 2.5rem;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -76,6 +79,14 @@ button,
   &:hover {
     opacity: 0.8;
   }
+}
+
+// Text button (Skip, Back, Next...). Default style for all <button>s.
+@mixin pill-button {
+  @include main-button;
+  width: auto;
+  padding: 1rem;
+  border-radius: $radius-pill;
 }
 
 @mixin button-grow {
