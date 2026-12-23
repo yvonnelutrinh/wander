@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import "./LinePulseAnimation.scss";
+import { getPalette } from "../../utils/palette";
 
 export default function LinePulseAnimation() {
   const [lines, setLines] = useState([]);
   const numLines = 30;
-  const [colorPalette, setColorPalette] = useState([]);
+  const [colorPalette] = useState(getPalette);
 
   // create the lines when component mounts
   useEffect(() => {
@@ -14,28 +15,6 @@ export default function LinePulseAnimation() {
       offset: Math.random() * 100, // random offset for variation
     }));
     setLines(generatedLines);
-  }, []);
-
-
-  // fetch color palette from local storage
-  useEffect(() => {
-    const fetchPalette = async () => {
-      try {
-        const localPalette = localStorage.getItem("palette");
-        setColorPalette(JSON.parse(localPalette));
-      } catch (error) {
-        console.error("Failed to fetch color palette:", error);
-        setColorPalette([
-          "#5E7B6C",
-          "#8CA39B",
-          "#3D5A4F",
-          "#A2B9B0",
-          "#768F81",
-        ]);
-      }
-    };
-
-    fetchPalette();
   }, []);
 
   // interpolate palette colors

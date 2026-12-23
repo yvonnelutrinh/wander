@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import "./BreatheAnimation.scss";
+import { getPalette } from "../../utils/palette";
 
 export default function BreatheAnimation() {
   const { innerWidth } = window;
@@ -8,28 +9,7 @@ export default function BreatheAnimation() {
   const lineCount = 20;
   const width = 3000;
   const height = innerWidth > 1024 ? 1500 : 3500;
-  const [colorPalette, setColorPalette] = useState([]);
-
-  // fetch color palette from local storage
-  useEffect(() => {
-    const fetchPalette = async () => {
-      try {
-        const localPalette = localStorage.getItem("palette");
-        setColorPalette(JSON.parse(localPalette));
-      } catch (error) {
-        console.error("Failed to fetch color palette:", error);
-        setColorPalette([
-          "#5E7B6C",
-          "#8CA39B",
-          "#3D5A4F",
-          "#A2B9B0",
-          "#768F81",
-        ]);
-      }
-    };
-
-    fetchPalette();
-  }, []);
+  const [colorPalette] = useState(getPalette);
 
   // generate wave pts w diagonal line motion
   const generateWavePoints = (index) => {

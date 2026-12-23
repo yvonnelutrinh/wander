@@ -1,7 +1,8 @@
 import "./SelectionsPage.scss";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import NextButton from "../../components/NextButton/NextButton";
 import chroma from "chroma-js";
+import { readPalette, savePalette } from "../../utils/palette";
 
 // default colors for duotone gradient palette generation
 const defaultColors = [
@@ -28,24 +29,8 @@ const defaultColors = [
 ];
 
 export default function SelectionsPage() {
-  // select color/generate palette from backend
-  const [palette, setPalette] = useState([]);
-
-  // fetch color palette from local storage
-  useEffect(() => {
-    const fetchPalette = async () => {
-      try {
-        const localPalette = JSON.parse(localStorage.getItem("palette"));
-        if (localPalette && localPalette.length > 0) {
-          setPalette(localPalette);
-        }
-      } catch (error) {
-        console.error("Failed to fetch color palette:", error);
-      }
-    };
-
-    fetchPalette();
-  }, []);
+  // previously generated palette, if any
+  const [palette, setPalette] = useState(() => readPalette() ?? []);
 
   // helper function to generate color palettes of different 'styles'
   const generatePalette = (seedColor, style = "default") => {
@@ -100,7 +85,7 @@ export default function SelectionsPage() {
       .colors(5, "hex");
 
     setPalette(newPalette);
-    localStorage.setItem("palette", JSON.stringify(newPalette));
+    savePalette(newPalette);
   };
 
   return (
