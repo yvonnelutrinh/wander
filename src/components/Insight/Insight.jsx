@@ -1,9 +1,24 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Insight.scss";
 
 const PROXY_URL = import.meta.env.VITE_PROXY_URL;
 const CLIENT_TIMEOUT_MS = 30000;
+
+const KEYBOARD_CLOSE_MS = 400;
+
+// The on-screen keyboard can shrink the viewport, which would re-centre the page
+// under the header and lift the volume controls over the input. While typing, keep
+// the page at its full height and anchor the header and footer to it.
+function holdPage() {
+  document.body.style.minHeight = `${document.body.offsetHeight}px`;
+  document.body.style.position = "relative";
+}
+
+function releasePage() {
+  document.body.style.minHeight = "";
+  document.body.style.position = "";
+}
 
 const FALLBACK_PROVERB =
   "A wandering mind finds unseen paths; the journey within reveals the way forward.";
@@ -35,6 +50,23 @@ async function fetchProverb(insight) {
 export default function Insight() {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const releaseTimer = useRef(null);
+
+  const handleFocus = () => {
+    clearTimeout(releaseTimer.current);
+    holdPage();
+  };
+  const handleBlur = () => {
+    releaseTimer.current = setTimeout(releasePage, KEYBOARD_CLOSE_MS);
+  };
+
+  useEffect(
+    () => () => {
+      clearTimeout(releaseTimer.current);
+      releasePage();
+    },
+    []
+  );
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -51,7 +83,13 @@ export default function Insight() {
     <>
       <main className="insight">
         <form className="insight__form" onSubmit={handleSubmit}>
-          <input type="text" maxLength={500} disabled={loading} />
+          <input
+            type="text"
+            maxLength={500}
+            disabled={loading}
+            onFocus={handleFocus}
+            onBlur={handleBlur}
+          />
           <button type="submit" className="insight__button" disabled={loading}>
             {loading ? (
               <span aria-live="polite">
